@@ -1,0 +1,25 @@
+const circles = document.querySelectorAll("circle");
+const DURATION = 6000;
+
+circles.forEach((blob, i) => {
+  const start = Math.random() * 40 - 20;
+  blob.setAttribute("r", Math.random() * 10 + 5);
+  blob.animate(
+    {
+      transform: [
+        `translate(${start}px, -75px)`,
+        `translate(${start + (Math.random() * 20 - 10)}px, 75px)`
+      ]
+    },
+    {
+      iterations: Infinity,
+      duration: DURATION + Math.random() * DURATION,
+      delay: Math.random() * -8000,
+      fill: "backwards"
+    }
+  );
+});
+
+document.getElementById("hue").addEventListener("input", (e) => {
+  document.documentElement.style.setProperty("--hue", e.currentTarget.value);
+});

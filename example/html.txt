@@ -1,0 +1,41 @@
+<main><svg viewBox="20 0 60 100">
+    <g id="back">
+      <circle cx="50" cy="50" r="15" />
+      <circle cx="50" cy="50" r="15" />
+      <circle cx="50" cy="50" r="15" />
+      <circle cx="50" cy="50" r="15" />
+      <circle cx="50" cy="50" r="15" />
+      <circle cx="50" cy="50" r="15" />
+      <circle cx="50" cy="50" r="15" />
+      <circle cx="50" cy="50" r="15" />
+      <circle cx="50" cy="50" r="15" />
+      <circle cx="50" cy="50" r="15" />
+      <circle cx="50" cy="50" r="15" />
+      <circle cx="50" cy="50" r="15" />
+    </g>
+    <g id="front">
+      <circle cx="50" cy="50" r="15" />
+      <circle cx="50" cy="50" r="15" />
+      <circle cx="50" cy="50" r="15" />
+      <circle cx="50" cy="50" r="15" />
+      <circle cx="50" cy="50" r="15" />
+      <circle cx="50" cy="50" r="15" />
+      <circle cx="50" cy="50" r="15" />
+      <circle cx="50" cy="50" r="15" />
+      <circle cx="50" cy="50" r="15" />
+      <circle cx="50" cy="50" r="15" />
+      <circle cx="50" cy="50" r="15" />
+      <circle cx="50" cy="50" r="15" />
+    </g>
+    <filter id="goo">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="10" result="blur" />
+      <feColorMatrix in="blur" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -7" result="goo" />
+      <feBlend in="SourceGraphic" in2="goo" />
+    </filter>
+    <filter id="fancy-goo">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="6" result="blur" />
+      <feColorMatrix in="blur" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -9" result="goo" />
+      <feComposite in="SourceGraphic" in2="goo" operator="atop" />
+    </filter>
+  </svg></main>
+<form><input id="hue" value="140" min="0" max="360" type="range" /></form>

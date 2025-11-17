@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Screen Info Display</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div id="app" class="screen-container">
+        <!-- 화면들은 동적으로 로드됩니다 -->
+        <div id="screen-wrapper"></div>
+
+        <!-- 화면 인디케이터 -->
+        <div class="screen-indicator">
+            <span class="indicator active" data-screen="1"></span>
+            <span class="indicator" data-screen="2"></span>
+            <span class="indicator" data-screen="3"></span>
+            <span class="indicator" data-screen="4"></span>
+            <span class="indicator" data-screen="5"></span>
+        </div>
+    </div>
+
+    <!-- 모듈식 스크립트 로드 -->
+    <script src="js/screen-manager.js"></script>
+    <script src="js/oil-drop-effect.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

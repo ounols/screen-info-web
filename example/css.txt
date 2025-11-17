@@ -1,0 +1,68 @@
+svg,
+main {
+  width: 16rem;
+  height: 24rem;
+  isolation: isolate;
+}
+:root {
+  --hue: 140;
+  --hue-alt: calc(var(--hue) - 157);
+}
+main {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr;
+  position: relative;
+  rotate: -1deg;
+}
+main::before,
+main::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -0.75rem;
+  border: 0.75rem solid hsl(var(--hue) 100% 50%);
+  background: hsl(var(--hue) 100% 100% / 0.95);
+}
+main::after {
+  border-color: hsl(var(--hue-alt) 100% 50%);
+  mix-blend-mode: multiply;
+  rotate: 2deg;
+}
+svg {
+  grid-column: 1;
+  grid-row: 1;
+}
+g {
+  filter: url(#fancy-goo);
+}
+
+#back,
+#front {
+  mix-blend-mode: multiply;
+}
+
+#back circle {
+  fill: hsl(var(--hue-alt), 100%, 60%);
+}
+#front circle {
+  fill: hsl(var(--hue), 100%, 45%);
+}
+
+body {
+  height: 100vh;
+  overflow: clip;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(to bottom, hsl(180 100% 10%), hsl(180 100% 6%));
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+form {
+  position: absolute;
+  bottom: 0.5rem;
+}

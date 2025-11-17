@@ -1,0 +1,433 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    overflow: hidden;
+    background: #000;
+}
+
+.screen-container {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+    cursor: pointer;
+}
+
+/* 화면 전환 기본 스타일 */
+.screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.screen.active {
+    opacity: 1;
+    visibility: visible;
+    z-index: 1;
+}
+
+/* Screen 1: Oil Drop Timer */
+:root {
+    --oil-hue: 280;
+    --oil-hue-alt: 180;
+}
+
+html {
+    transition: --oil-hue 5s ease-in-out, --oil-hue-alt 5s ease-in-out;
+}
+
+@supports not (transition: --oil-hue 5s) {
+    /* Fallback: 부드러운 전환을 위한 대체 방법 */
+    :root {
+        transition: all 5s ease-in-out;
+    }
+}
+
+.oil-drop-timer {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+    background: #000000;
+}
+
+/* 숨쉬는 배경 */
+.breathing-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center,
+        hsl(var(--oil-hue), 30%, 8%) 0%,
+        hsl(var(--oil-hue-alt), 30%, 6%) 50%,
+        #000000 100%);
+    animation: breathe 8s ease-in-out infinite;
+    transition: background 5s ease-in-out;
+}
+
+@keyframes breathe {
+    0%, 100% {
+        opacity: 0.5;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.8;
+        transform: scale(1.02);
+    }
+}
+
+/* 오일 드롭 컨테이너 */
+.oil-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: drift 60s ease-in-out infinite;
+}
+
+@keyframes drift {
+    0%, 100% {
+        transform: translateX(-10%);
+    }
+    50% {
+        transform: translateX(10%);
+    }
+}
+
+.oil-drop-svg {
+    width: 100%;
+    height: 100%;
+}
+
+/* 오일 레이어 */
+.oil-layer {
+    filter: url(#fancy-goo);
+    mix-blend-mode: screen;
+}
+
+/* 뒷쪽 레이어 (색상 1) */
+#back-layer .oil-drop {
+    fill: hsl(var(--oil-hue-alt), 80%, 50%);
+    transition: fill 5s ease-in-out;
+}
+
+/* 앞쪽 레이어 (색상 2) */
+#front-layer .oil-drop {
+    fill: hsl(var(--oil-hue), 80%, 50%);
+    transition: fill 5s ease-in-out;
+}
+
+/* 투톤 색상 변화 애니메이션 */
+@keyframes colorShift {
+    0% {
+        --oil-hue: 280;
+        --oil-hue-alt: 180;
+    }
+    25% {
+        --oil-hue: 340;
+        --oil-hue-alt: 120;
+    }
+    50% {
+        --oil-hue: 200;
+        --oil-hue-alt: 20;
+    }
+    75% {
+        --oil-hue: 160;
+        --oil-hue-alt: 300;
+    }
+    100% {
+        --oil-hue: 280;
+        --oil-hue-alt: 180;
+    }
+}
+
+/* 시계 오버레이 */
+.clock-overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+    pointer-events: none;
+}
+
+.time-display {
+    font-size: 6rem;
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 100;
+    text-shadow:
+        0 0 20px rgba(255, 255, 255, 0.5),
+        0 0 40px rgba(255, 255, 255, 0.3),
+        0 0 60px rgba(255, 255, 255, 0.2);
+    letter-spacing: 0.1em;
+    animation: pulse 4s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 0.9;
+        text-shadow:
+            0 0 20px rgba(255, 255, 255, 0.5),
+            0 0 40px rgba(255, 255, 255, 0.3);
+    }
+    50% {
+        opacity: 1;
+        text-shadow:
+            0 0 30px rgba(255, 255, 255, 0.7),
+            0 0 60px rgba(255, 255, 255, 0.5),
+            0 0 90px rgba(255, 255, 255, 0.3);
+    }
+}
+
+/* Screen 2: 시스템 정보 */
+.info-display {
+    width: 80%;
+    max-width: 800px;
+    padding: 3rem;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.info-display h1 {
+    color: white;
+    margin-bottom: 2rem;
+    font-size: 2.5rem;
+    text-align: center;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+.info-item {
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.info-item .label {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+}
+
+.info-item .value {
+    color: white;
+    font-size: 1.3rem;
+    font-weight: 500;
+}
+
+/* Screen 3: 대시보드 */
+.dashboard {
+    width: 90%;
+    max-width: 1200px;
+    padding: 2rem;
+}
+
+.dashboard h1 {
+    color: white;
+    margin-bottom: 2rem;
+    font-size: 2.5rem;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+.dashboard-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    padding: 2rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-5px);
+}
+
+.dashboard-card h3 {
+    color: white;
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+}
+
+.weather-info .temp {
+    font-size: 3rem;
+    color: white;
+    font-weight: 100;
+}
+
+.weather-info .condition {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 1rem;
+}
+
+.current-time {
+    font-size: 2.5rem;
+    color: white;
+    font-weight: 100;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 20px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 1rem;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+    width: 0%;
+    transition: width 0.3s ease;
+}
+
+.stats {
+    color: white;
+}
+
+.stats p {
+    margin: 0.5rem 0;
+    font-size: 1.1rem;
+}
+
+.stats span {
+    color: #667eea;
+    font-weight: 600;
+}
+
+/* Screen 4: 갤러리 */
+.gallery {
+    width: 90%;
+    max-width: 1200px;
+    padding: 2rem;
+}
+
+.gallery h1 {
+    color: white;
+    margin-bottom: 2rem;
+    font-size: 2.5rem;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+}
+
+.gallery-item {
+    aspect-ratio: 1;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.5rem;
+    font-weight: 600;
+    transition: transform 0.3s ease;
+    cursor: pointer;
+}
+
+.gallery-item:hover {
+    transform: scale(1.05);
+}
+
+/* Screen 5: 미니멀 시계 */
+.minimal-clock {
+    text-align: center;
+    color: white;
+}
+
+.big-time {
+    font-size: 8rem;
+    font-weight: 100;
+    margin-bottom: 1rem;
+    text-shadow: 0 0 30px rgba(255, 255, 255, 0.3);
+}
+
+.date {
+    font-size: 2rem;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+/* 화면 인디케이터 */
+.screen-indicator {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    z-index: 1000;
+    opacity: 0;
+    pointer-events: auto;
+}
+
+.indicator {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.indicator.active {
+    background: white;
+    width: 30px;
+    border-radius: 6px;
+}
+
+.indicator:hover {
+    background: rgba(255, 255, 255, 0.6);
+}
+
+/* 반응형 */
+@media (max-width: 768px) {
+    .clock {
+        font-size: 3rem;
+    }
+
+    .big-time {
+        font-size: 4rem;
+    }
+
+    .info-display, .dashboard, .gallery {
+        width: 95%;
+        padding: 1rem;
+    }
+
+    .info-display h1, .dashboard h1, .gallery h1 {
+        font-size: 1.8rem;
+    }
+}
