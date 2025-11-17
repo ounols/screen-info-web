@@ -2,48 +2,6 @@
     <!-- 숨쉬는 배경 -->
     <div class="breathing-background"></div>
 
-    <!-- 오일 드롭 컨테이너 -->
-    <div class="oil-container">
-        <svg class="oil-drop-svg" viewBox="20 0 60 100" preserveAspectRatio="xMidYMid meet">
-            <!-- 필터 정의 -->
-            <filter id="fancy-goo">
-                <feGaussianBlur in="SourceGraphic" stdDeviation="6" result="blur" />
-                <feColorMatrix in="blur" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -9" result="goo" />
-                <feComposite in="SourceGraphic" in2="goo" operator="atop" />
-            </filter>
-
-            <!-- 뒷쪽 레이어 (색상 1) -->
-            <g id="back-layer" class="oil-layer">
-                <circle cx="50" cy="50" r="15" class="oil-drop" />
-                <circle cx="50" cy="50" r="15" class="oil-drop" />
-                <circle cx="50" cy="50" r="15" class="oil-drop" />
-                <circle cx="50" cy="50" r="15" class="oil-drop" />
-                <circle cx="50" cy="50" r="15" class="oil-drop" />
-                <circle cx="50" cy="50" r="15" class="oil-drop" />
-                <circle cx="50" cy="50" r="15" class="oil-drop" />
-                <circle cx="50" cy="50" r="15" class="oil-drop" />
-                <circle cx="50" cy="50" r="15" class="oil-drop" />
-                <circle cx="50" cy="50" r="15" class="oil-drop" />
-                <circle cx="50" cy="50" r="15" class="oil-drop" />
-                <circle cx="50" cy="50" r="15" class="oil-drop" />
-            </g>
-
-            <!-- 앞쪽 레이어 (색상 2) -->
-            <g id="front-layer" class="oil-layer">
-                <circle cx="50" cy="50" r="15" class="oil-drop" />
-                <circle cx="50" cy="50" r="15" class="oil-drop" />
-                <circle cx="50" cy="50" r="15" class="oil-drop" />
-                <circle cx="50" cy="50" r="15" class="oil-drop" />
-                <circle cx="50" cy="50" r="15" class="oil-drop" />
-                <circle cx="50" cy="50" r="15" class="oil-drop" />
-                <circle cx="50" cy="50" r="15" class="oil-drop" />
-                <circle cx="50" cy="50" r="15" class="oil-drop" />
-                <circle cx="50" cy="50" r="15" class="oil-drop" />
-                <circle cx="50" cy="50" r="15" class="oil-drop" />
-                <circle cx="50" cy="50" r="15" class="oil-drop" />
-                <circle cx="50" cy="50" r="15" class="oil-drop" />
-            </g>
-        </svg>
-    </div>
-
+    <!-- Three.js 캔버스 컨테이너 -->
+    <div id="oil-drop-canvas"></div>
 </div>
